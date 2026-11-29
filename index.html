@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmirgameXF</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ padding:20px;
+}
+.container{
+ max-width:450px;margin:35px auto;
+ background:#141c2e;padding:25px;
+ border-radius:22px;border:1px solid #263653;
+}
+h1{text-align:center;color:#36d6ff}
+p{text-align:center;color:#aab8ce}
+label{display:block;margin:20px 0 9px}
+select{
+ width:100%;padding:15px;border-radius:12px;
+ background:#0b1323;color:white;
+ border:1px solid #344766;font-size:16px;
+}
+button{
+ width:100%;padding:16px;margin-top:25px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#087cf5,#16c6d9);
+ color:white;font-size:17px;font-weight:bold;
+}
+.note{
+ margin-top:20px;padding:13px;
+ background:#202c43;border-radius:10px;
+ color:#c2d1e6;font-size:13px;line-height:2;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AmirgameXF</h1>
+<p>پنل ساخت کانفیگ WireGuard</p>
+
+<label>🌍 کشور سرور</label>
+<select id="country">
+<option>ترکیه</option>
+<option>امارات</option>
+<option>آلمان</option>
+<option>هلند</option>
+<option>قطر</option>
+<option>عراق</option>
+</select>
+
+<label>📦 حجم اینترنت</label>
+<select id="volume">
+<option>۵ گیگابایت</option>
+<option>۱۰ گیگابایت</option>
+<option>۲۰ گیگابایت</option>
+<option>۵۰ گیگابایت</option>
+<option>نامحدود</option>
+</select>
+
+<label>⏳ مدت اعتبار</label>
+<select id="duration">
+<option>۱ روز</option>
+<option>۷ روز</option>
+<option>۳۰ روز</option>
+<option>۹۰ روز</option>
+</select>
+
+<button onclick="createConfig()">ساخت کانفیگ</button>
+
+<div class="note" id="message">
+کشور، حجم و زمان را انتخاب کن و برای ساخت کانفیگ بزن.
+</div>
+</div>
+
+<script>
+function createConfig(){
+ document.getElementById("message").innerText =
+ "انتخاب شما ثبت شد: " +
+ document.getElementById("country").value + " | " +
+ document.getElementById("volume").value + " | " +
+ document.getElementById("duration").value +
+ " . برای ساخت کانفیگ واقعی باید سرور WireGuard به سایت متصل شود.";
+}
+</script>
+</body>
+  </html>
+  
